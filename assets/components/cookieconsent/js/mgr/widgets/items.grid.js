@@ -1,7 +1,7 @@
 CookieConsent.grid.Items = function (config) {
     config = config || {};
     if (!config.id) {
-        config.id = 'memoji-grid-items';
+        config.id = 'cookieconsent-grid-items';
     }
     Ext.applyIf(config, {
         url: CookieConsent.config.connector_url,
@@ -26,7 +26,7 @@ CookieConsent.grid.Items = function (config) {
             scrollOffset: 0,
             getRowClass: function (rec) {
                 return !rec.data.active
-                    ? 'memoji-grid-row-disabled'
+                    ? 'cookieconsent-grid-row-disabled'
                     : '';
             }
         },
@@ -50,28 +50,11 @@ Ext.extend(CookieConsent.grid.Items, MODx.grid.Grid, {
         var ids = this._getSelectedIds();
 
         var row = grid.getStore().getAt(rowIndex);
-        var menu = mEmoji.utils.getMenu(row.data['actions'], this, ids);
+        var menu = CookieConsent.utils.getMenu(row.data['actions'], this, ids);
 
         this.addContextMenuItem(menu);
     },
-
-    createItem: function (btn, e) {
-        var w = MODx.load({
-            xtype: 'memoji-item-window-create',
-            id: Ext.id(),
-            listeners: {
-                success: {
-                    fn: function () {
-                        this.refresh();
-                    }, scope: this
-                }
-            }
-        });
-        w.reset();
-        w.setValues({active: true});
-        w.show(e.target);
-    },
-
+ 
     updateItem: function (btn, e, row) {
         if (typeof(row) != 'undefined') {
             this.menu.record = row.data;
@@ -91,7 +74,7 @@ Ext.extend(CookieConsent.grid.Items, MODx.grid.Grid, {
                 success: {
                     fn: function (r) {
                         var w = MODx.load({
-                            xtype: 'memoji-item-window-update',
+                            xtype: 'cookieconsent-item-window-update',
                             id: Ext.id(),
                             record: r,
                             listeners: {
@@ -118,11 +101,11 @@ Ext.extend(CookieConsent.grid.Items, MODx.grid.Grid, {
         }
         MODx.msg.confirm({
             title: ids.length > 1
-                ? _('memoji_items_remove')
-                : _('memoji_item_remove'),
+                ? _('cookieconsent_items_remove')
+                : _('cookieconsent_item_remove'),
             text: ids.length > 1
-                ? _('memoji_items_remove_confirm')
-                : _('memoji_item_remove_confirm'),
+                ? _('cookieconsent_items_remove_confirm')
+                : _('cookieconsent_item_remove_confirm'),
             url: this.config.url,
             params: {
                 action: 'mgr/item/remove',
@@ -138,79 +121,63 @@ Ext.extend(CookieConsent.grid.Items, MODx.grid.Grid, {
         });
         return true;
     },
-
-    disableItem: function () {
-        var ids = this._getSelectedIds();
-        if (!ids.length) {
-            return false;
-        }
-        MODx.Ajax.request({
-            url: this.config.url,
-            params: {
-                action: 'mgr/item/disable',
-                ids: Ext.util.JSON.encode(ids),
-            },
-            listeners: {
-                success: {
-                    fn: function () {
-                        this.refresh();
-                    }, scope: this
-                }
-            }
-        })
-    },
-
-    enableItem: function () {
-        var ids = this._getSelectedIds();
-        if (!ids.length) {
-            return false;
-        }
-        MODx.Ajax.request({
-            url: this.config.url,
-            params: {
-                action: 'mgr/item/enable',
-                ids: Ext.util.JSON.encode(ids),
-            },
-            listeners: {
-                success: {
-                    fn: function () {
-                        this.refresh();
-                    }, scope: this
-                }
-            }
-        })
-    },
-
+ 
     getFields: function () {
-        return ['id', 'name', 'icon', 'position', 'active', 'actions'];
+        return ['id', 'consent_id', 'created_at', 'client_ts', 'banner_version', 'analytics', 'marketing', 'functional', 'lang', 'page'];
     },
 
     getColumns: function () {
         return [{
-            header: _('memoji_item_id'),
+            header: _('cookieconsent_item_id'),
             dataIndex: 'id',
             sortable: true,
             width: 70
         }, {
-            header: _('memoji_item_name'),
-            dataIndex: 'name',
+            header: _('cookieconsent_consent_id'),
+            dataIndex: 'consent_id',
             sortable: true,
-            width: 200,
+            width: 100,
         }, {
-            header: _('memoji_item_icon'),
-            dataIndex: 'icon',
-            sortable: false,
-            renderer: CookieConsent.utils.renderIcon,
-            width: 250,
+            header: _('cookieconsent_created_at'),
+            dataIndex: 'created_at',
+            sortable: true,
+            width: 100,
         }, {
-            header: _('memoji_item_position'),
-            dataIndex: 'position',
+            header: _('cookieconsent_client_ts'),
+            dataIndex: 'client_ts',
             sortable: true,
             width: 70,
         }, {
-            header: _('memoji_item_active'),
-            dataIndex: 'active',
+            header: _('cookieconsent_banner_version'),
+            dataIndex: 'banner_version',
+            sortable: true,
+            width: 100,
+        }, {
+            header: _('cookieconsent_analytics'),
+            dataIndex: 'analytics',
             renderer: CookieConsent.utils.renderBoolean,
+            sortable: true,
+            width: 50,
+        }, {
+            header: _('cookieconsent_marketing'),
+            dataIndex: 'marketing',
+            renderer: CookieConsent.utils.renderBoolean,
+            sortable: true,
+            width: 50,
+        }, {
+            header: _('cookieconsent_functional'),
+            dataIndex: 'functional',
+            renderer: CookieConsent.utils.renderBoolean,
+            sortable: true,
+            width: 50,
+        }, {
+            header: _('cookieconsent_lang'),
+            dataIndex: 'lang',
+            sortable: true,
+            width: 100,
+        }, {
+            header: _('cookieconsent_page'),
+            dataIndex: 'page',
             sortable: true,
             width: 100,
         }, {
@@ -224,27 +191,7 @@ Ext.extend(CookieConsent.grid.Items, MODx.grid.Grid, {
     },
 
     getTopBar: function () {
-        return [{
-            text: '<i class="icon icon-plus"></i>&nbsp;' + _('memoji_item_create'),
-            handler: this.createItem,
-            scope: this
-        }, '->', {
-            xtype: 'memoji-field-search',
-            width: 250,
-            listeners: {
-                search: {
-                    fn: function (field) {
-                        this._doSearch(field);
-                    }, scope: this
-                },
-                clear: {
-                    fn: function (field) {
-                        field.setValue('');
-                        this._clearSearch();
-                    }, scope: this
-                },
-            }
-        }];
+        return [];
     },
 
     onClick: function (e) {
@@ -290,4 +237,4 @@ Ext.extend(CookieConsent.grid.Items, MODx.grid.Grid, {
         this.getBottomToolbar().changePage(1);
     },
 });
-Ext.reg('memoji-grid-items', CookieConsent.grid.Items);
+Ext.reg('cookieconsent-grid-items', CookieConsent.grid.Items);

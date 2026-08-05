@@ -7,18 +7,31 @@ $_lang['cookieconsent_intro_msg'] = 'Вы можете выделять сраз
 
 $_lang['cookieconsent_items'] = 'Список';
 $_lang['cookieconsent_item_id'] = 'Id';
-$_lang['cookieconsent_item_name'] = 'Название';
-$_lang['cookieconsent_item_icon'] = 'Иконка';
-$_lang['cookieconsent_item_position'] = 'Позиция';
-$_lang['cookieconsent_item_description'] = 'Описание';
-$_lang['cookieconsent_item_active'] = 'Активно';
+$_lang['cookieconsent_consent_id'] = 'Consent id';
+$_lang['cookieconsent_created_at'] = 'Дата создания';
+$_lang['cookieconsent_client_ts'] = 'Client timestamp';
+$_lang['cookieconsent_banner_version'] = 'Версия счетчиков';
+$_lang['cookieconsent_analytics'] = 'Аналитика';
+$_lang['cookieconsent_marketing'] = 'Маркетинг';
+$_lang['cookieconsent_functional'] = 'Функциональные';
+$_lang['cookieconsent_lang'] = 'Языки';
+$_lang['cookieconsent_page'] = 'Страница';
+
+
+$_lang['cookieconsent_settings'] = 'Настройки';
+$_lang['cookieconsent_intro_settings_msg'] = 'Быстрое управление системными настройками компонента. Дублирует родные системные настройки MODX, но позволяет их редактировать в одном месте.';
+$_lang['cookieconsent_save'] = 'Сохранить';
+
+$_lang['cookieconsent_enable'] = 'Включить компонент';
+$_lang['cookieconsent_analytics_code'] = 'Код аналитики';
+$_lang['cookieconsent_marketing_code'] = 'Код маркетинга';
+$_lang['cookieconsent_functional_code'] = 'Код функциональности';
+$_lang['cookieconsent_ga_id'] = 'ID Google Analytics (G-XXXXXXX)';
+$_lang['cookieconsent_version'] = 'Версия';
+$_lang['cookieconsent_links'] = 'Ссылки';
 
 $_lang['cookieconsent_item_create'] = 'Создать согласие';
 $_lang['cookieconsent_item_update'] = 'Изменить согласие';
-$_lang['cookieconsent_item_enable'] = 'Включить согласие';
-$_lang['cookieconsent_items_enable'] = 'Включить согласие';
-$_lang['cookieconsent_item_disable'] = 'Отключить согласие';
-$_lang['cookieconsent_items_disable'] = 'Отключить cookie';
 $_lang['cookieconsent_item_remove'] = 'Удалить согласие';
 $_lang['cookieconsent_items_remove'] = 'Удалить согласие';
 $_lang['cookieconsent_item_remove_confirm'] = 'Вы уверены, что хотите удалить это согласие?';
@@ -35,7 +48,7 @@ $_lang['cookieconsent_err_register_globals'] = 'Error on send request';
 $_lang['cookieconsent_err_unknown'] = 'Неизвестная ошибка';
 
 $_lang['cookieconsent_grid_search'] = 'Поиск';
-$_lang['cookieconsent_grid_actions'] = 'Действия';
+$_lang['cookieconsent_grid_actions'] = 'Действия'; 
 
 $_lang['cookieconsent_chunk_title'] = 'Мы используем файлы cookie';
 $_lang['cookieconsent_chunk_description'] = 'Строго необходимые — для работы сайта, аналитические и маркетинговые — только с вашего согласия. Подробнее — в <a class="cc-link" href="[[+policy_url]]">Политике cookie</a>. Оператор: Five Stars Agency SRL.';

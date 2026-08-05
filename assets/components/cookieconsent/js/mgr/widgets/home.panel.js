@@ -14,16 +14,27 @@ CookieConsent.panel.Home = function (config) {
             border: true,
             hideMode: 'offsets',
             items: [{
-                title: _('cookieconsent_items'),
-                layout: 'anchor',
-                items: [{
-                    html: _('cookieconsent_intro_msg'),
-                    cls: 'panel-desc',
+                    title: _('cookieconsent_items'),
+                    layout: 'anchor',
+                    items: [{
+                        html: _('cookieconsent_intro_msg'),
+                        cls: 'panel-desc',
+                    }, {
+                        xtype: 'cookieconsent-grid-items',
+                        cls: 'main-wrapper',
+                    }]
                 }, {
-                    xtype: 'cookieconsent-grid-items',
-                    cls: 'main-wrapper',
-                }]
-            }]
+                    title: _('cookieconsent_settings'),
+                    layout: 'anchor',
+                    items: [{
+                        html: _('cookieconsent_intro_settings_msg'),
+                        cls: 'panel-desc',
+                    }, {
+                        xtype: 'cookieconsent-panel-settings',
+                        cls: 'main-wrapper',
+                    }]
+                }
+            ]
         }]
     });
     CookieConsent.panel.Home.superclass.constructor.call(this, config);

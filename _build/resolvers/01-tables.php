@@ -8,7 +8,7 @@ if ($transport->xpdo) {
     switch ($options[xPDOTransport::PACKAGE_ACTION]) {
         case xPDOTransport::ACTION_INSTALL:
         case xPDOTransport::ACTION_UPGRADE:
-            $modx->addPackage('CookieConsent', MODX_CORE_PATH . 'components/cookieconsent/model/');
+            $modx->addPackage('cookieconsent', MODX_CORE_PATH . 'components/cookieconsent/model/');
             $manager = $modx->getManager();
             $objects = [];
             $schemaFile = MODX_CORE_PATH . 'components/cookieconsent/model/schema/cookieconsent.mysql.schema.xml';

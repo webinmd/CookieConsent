@@ -1,7 +1,7 @@
 <?php
 
 /**
- * The home manager controller for mEmoji.
+ * The home manager controller for CookieConsent.
  *
  */
 class CookieConsentHomeManagerController extends modExtraManagerController
@@ -15,7 +15,7 @@ class CookieConsentHomeManagerController extends modExtraManagerController
      */
     public function initialize()
     {
-        $this->CookieConsent = $this->modx->getService('CookieConsent', 'CookieConsent', MODX_CORE_PATH . 'components/cookieconsent/model/');
+        $this->CookieConsent = $this->modx->getService('cookieconsent', 'cookieconsent', MODX_CORE_PATH . 'components/cookieconsent/model/');
         parent::initialize();
     }
 
@@ -57,8 +57,9 @@ class CookieConsentHomeManagerController extends modExtraManagerController
         $this->addJavascript($this->CookieConsent->config['jsUrl'] . 'mgr/misc/combo.js');
         $this->addJavascript($this->CookieConsent->config['jsUrl'] . 'mgr/widgets/items.grid.js');
         $this->addJavascript($this->CookieConsent->config['jsUrl'] . 'mgr/widgets/items.windows.js');
+        $this->addJavascript($this->CookieConsent->config['jsUrl'] . 'mgr/widgets/settings/settings.panel.js');
         $this->addJavascript($this->CookieConsent->config['jsUrl'] . 'mgr/widgets/home.panel.js');
-        $this->addJavascript($this->CookieConsent->config['jsUrl'] . 'mgr/sections/home.js');
+        $this->addJavascript($this->CookieConsent->config['jsUrl'] . 'mgr/sections/home.js'); 
 
         $this->addHtml('<script type="text/javascript">
         CookieConsent.config = ' . json_encode($this->CookieConsent->config) . ';

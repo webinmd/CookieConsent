@@ -31,8 +31,8 @@ class CookieConsent
             'frontend_js' => '[[+assetsUrl]]js/web/default.js',
         ], $config);
 
-        $this->modx->addPackage('CookieConsent', $this->config['modelPath']);
-        $this->modx->lexicon->load('CookieConsent:default');
+        $this->modx->addPackage('cookieconsent', $this->config['modelPath']);
+        $this->modx->lexicon->load('cookieconsent:default');
 
     }
 

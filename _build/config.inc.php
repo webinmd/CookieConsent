@@ -9,7 +9,7 @@ if (!defined('MODX_CORE_PATH')) {
 }
 
 return [
-    'name' => 'CookieConsent',
+    'name' => 'cookieconsent',
     'name_lower' => 'cookieconsent',
     'version' => '1.0.0',
     'release' => 'pl',
