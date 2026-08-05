@@ -17,7 +17,6 @@ $_lang['cookieconsent_functional'] = 'Функциональные';
 $_lang['cookieconsent_lang'] = 'Языки';
 $_lang['cookieconsent_page'] = 'Страница';
 
-
 $_lang['cookieconsent_settings'] = 'Настройки';
 $_lang['cookieconsent_intro_settings_msg'] = 'Быстрое управление системными настройками компонента. Дублирует родные системные настройки MODX, но позволяет их редактировать в одном месте.';
 $_lang['cookieconsent_save'] = 'Сохранить';

@@ -2,8 +2,8 @@
 
 class CookieConsentSettingsUpdateProcessor extends modObjectProcessor
 {
-    public $objectType = 'CookieConsent';
-    public $classKey = 'CookieConsent';
+    public $objectType = 'CookieConsentItem';
+    public $classKey = 'CookieConsentItem';
     public $languageTopics = ['cookieconsent'];
 
 
@@ -41,7 +41,7 @@ class CookieConsentSettingsUpdateProcessor extends modObjectProcessor
             }
         }
 
-        //Чистим кеш
+        // Clear cache to ensure the updated settings take effect
         $this->modx->cacheManager->refresh(array('system_settings' => array()));
 
         return $this->success();

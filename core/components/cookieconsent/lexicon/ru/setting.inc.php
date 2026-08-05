@@ -21,4 +21,4 @@ $_lang['setting_cookieconsent_version'] = 'Версия';
 $_lang['setting_cookieconsent_version_desc'] = 'Версия кода счетчиков. Изменять, если необходимо заново запросить у всех пользователей согласие на использование cookie.';
 
 $_lang['setting_cookieconsent_links'] = 'Ссылки';
-$_lang['setting_cookieconsent_links_desc'] = 'Ссылки на политику конфиденциальности и cookie для разных языков. JSON строка: [{"ro":5, "ru":8}] - где ro и ru - это ключи языков, а 5 и 8 - ID ресурсов с политикой конфиденциальности и cookie для этих языков.';
+$_lang['setting_cookieconsent_links_desc'] = 'Ссылки на политику конфиденциальности и cookie для разных языков. JSON строка: [{"ro":5; "ru":8}] - где ro и ru - это ключи языков, а 5 и 8 - ID ресурсов с политикой конфиденциальности и cookie для этих языков.';

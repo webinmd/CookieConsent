@@ -16,6 +16,11 @@ $_lang['cookieconsent_marketing'] = 'Marketing';
 $_lang['cookieconsent_functional'] = 'Funcțional';
 $_lang['cookieconsent_lang'] = 'Limbile';
 $_lang['cookieconsent_page'] = 'Pagina';
+
+$_lang['cookieconsent_settings'] = 'Setări';
+$_lang['cookieconsent_intro_settings_msg'] = 'Gestionare rapidă a setărilor componentului. Duplicatează setările native MODX, dar permite editarea într-un singur loc.';
+$_lang['cookieconsent_save'] = 'Salvează';
+
 $_lang['cookieconsent_enable'] = 'Activează componentul';
 $_lang['cookieconsent_analytics_code'] = 'Codul de analiză';
 $_lang['cookieconsent_marketing_code'] = 'Codul de marketing';

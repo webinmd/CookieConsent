@@ -12,7 +12,7 @@ CookieConsent.panel.Settings = function (config) {
             layout: 'column',
             border: false,
             items: [{
-                columnWidth:.4,
+                columnWidth:.7,
                 layout: 'form',
                 border: false,
                 labelAlign: 'top',
@@ -26,35 +26,40 @@ CookieConsent.panel.Settings = function (config) {
                     checked: CookieConsent.config['cookieconsent_enable'] == 'true'
                 }, {
                     xtype: 'textfield', 
-                    anchor: '100%',
+                    anchor: '50%',
                     fieldLabel: _('cookieconsent_version'),
                     name: 'cookieconsent_version',
                     id: 'cookieconsent_version',
                     value: CookieConsent.config['cookieconsent_version']
+                }, {
+                    html:  "<small>"+_('setting_cookieconsent_version_desc')+"</small> <br>"
                 },{
                     xtype: 'textfield', 
-                    anchor: '100%',
+                    anchor: '50%', 
                     fieldLabel: _('cookieconsent_ga_id'),
                     name: 'cookieconsent_ga_id',
                     id: 'cookieconsent_ga_id',
                     value: CookieConsent.config['cookieconsent_ga_id']
                 },{
-                    xtype: 'textfield', 
+                    xtype: 'textarea', 
                     anchor: '100%',
+                    height: '200px',
                     fieldLabel: _('cookieconsent_analytics_code'),
                     name: 'cookieconsent_analytics_code',
                     id: 'cookieconsent_analytics_code',
                     value: CookieConsent.config['cookieconsent_analytics_code']
                 }, {
-                    xtype: 'textfield', 
+                    xtype: 'textarea', 
                     anchor: '100%',
+                    height: '200px',
                     fieldLabel: _('cookieconsent_marketing_code'),
                     name: 'cookieconsent_marketing_code',
                     id: 'cookieconsent_marketing_code',
                     value: CookieConsent.config['cookieconsent_marketing_code']
                 },{
-                    xtype: 'textfield', 
+                    xtype: 'textarea', 
                     anchor: '100%',
+                    height: '200px',
                     fieldLabel: _('cookieconsent_functional_code'),
                     name: 'cookieconsent_functional_code',
                     id: 'cookieconsent_functional_code',
@@ -66,6 +71,8 @@ CookieConsent.panel.Settings = function (config) {
                     name: 'cookieconsent_links',
                     id: 'cookieconsent_links',
                     value: CookieConsent.config['cookieconsent_links']
+                }, {
+                    html:  "<small>"+_('setting_cookieconsent_links_desc')+"</small> <br>"
                 }, {
                     html: '<hr>', 
                     style: { margin: '20px 0 -20px 0' }
