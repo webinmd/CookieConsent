@@ -5,7 +5,7 @@ return [
         'file' => 'cookieconsent',
         'description' => '',
         'events' => [
-            'OnWebPagePrerender' => [],
+            'OnLoadWebDocument' => [],
         ],
     ],
 ];

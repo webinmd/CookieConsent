@@ -56,6 +56,8 @@ CookieConsent.panel.Settings = function (config) {
                     name: 'cookieconsent_marketing_code',
                     id: 'cookieconsent_marketing_code',
                     value: CookieConsent.config['cookieconsent_marketing_code']
+                }, {
+                    html:  "<small>"+_('setting_cookieconsent_marketing_code_desc')+"</small> <br>"
                 },{
                     xtype: 'textarea', 
                     anchor: '100%',
@@ -64,6 +66,8 @@ CookieConsent.panel.Settings = function (config) {
                     name: 'cookieconsent_functional_code',
                     id: 'cookieconsent_functional_code',
                     value: CookieConsent.config['cookieconsent_functional_code']
+                }, {
+                    html:  "<small>"+_('setting_cookieconsent_functional_code_desc')+"</small> <br>"
                 }, {
                     xtype: 'textfield', 
                     anchor: '100%',

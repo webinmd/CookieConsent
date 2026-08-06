@@ -131,17 +131,17 @@ Ext.extend(CookieConsent.grid.Items, MODx.grid.Grid, {
             header: _('cookieconsent_item_id'),
             dataIndex: 'id',
             sortable: true,
-            width: 70
+            width: 50
         }, {
             header: _('cookieconsent_consent_id'),
             dataIndex: 'consent_id',
             sortable: true,
-            width: 100,
+            width: 70,
         }, {
             header: _('cookieconsent_created_at'),
             dataIndex: 'created_at',
             sortable: true,
-            width: 100,
+            width: 70,
         }, {
             header: _('cookieconsent_client_ts'),
             dataIndex: 'client_ts',
@@ -157,35 +157,35 @@ Ext.extend(CookieConsent.grid.Items, MODx.grid.Grid, {
             dataIndex: 'analytics',
             renderer: CookieConsent.utils.renderBoolean,
             sortable: true,
-            width: 50,
+            width: 70,
         }, {
             header: _('cookieconsent_marketing'),
             dataIndex: 'marketing',
             renderer: CookieConsent.utils.renderBoolean,
             sortable: true,
-            width: 50,
+            width: 70,
         }, {
             header: _('cookieconsent_functional'),
             dataIndex: 'functional',
             renderer: CookieConsent.utils.renderBoolean,
             sortable: true,
-            width: 50,
+            width: 70,
         }, {
             header: _('cookieconsent_lang'),
             dataIndex: 'lang',
             sortable: true,
-            width: 100,
+            width: 70,
         }, {
             header: _('cookieconsent_page'),
             dataIndex: 'page',
             sortable: true,
-            width: 100,
+            width: 70,
         }, {
-            header: _('memoji_grid_actions'),
+            header: _('cookieconsent_grid_actions'),
             dataIndex: 'actions',
             renderer: CookieConsent.utils.renderActions,
             sortable: false,
-            width: 100,
+            width: 70,
             id: 'actions'
         }];
     },

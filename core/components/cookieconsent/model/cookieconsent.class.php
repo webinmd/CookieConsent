@@ -74,6 +74,9 @@ class CookieConsent
             }
         }
 
+        $this->modx->log(1,'JS  --- '.print_r($js, 1)); 
+        $this->modx->log(1,'CSS  --- '.print_r($css, 1)); 
+
         return true;
     }
 
