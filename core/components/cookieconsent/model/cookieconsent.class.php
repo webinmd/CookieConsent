@@ -26,10 +26,9 @@ class CookieConsent
             'assetsUrl' => $assetsUrl,
             'cssUrl' => $assetsUrl . 'css/',
             'jsUrl' => $assetsUrl . 'js/',
-            'tplr' => $this->modx->getOption('tpl', $config, 'cookieconsent.tpl'),
+            'tplr' => $this->modx->getOption('cookieconsent_tpl', $config, 'cookieconsent.tpl'),
             'frontend_css' => '[[+assetsUrl]]css/web/default.css',
             'frontend_js' => '[[+assetsUrl]]js/web/default.js',
-
             'cookieconsent_enable' => $this->modx->getOption('cookieconsent_enable', null, false),
             'cookieconsent_analytics_code' => $this->modx->getOption('cookieconsent_analytics_code', null, ''),
             'cookieconsent_marketing_code' => $this->modx->getOption('cookieconsent_marketing_code', null, ''),
@@ -65,19 +64,108 @@ class CookieConsent
 
         if ($css = trim($this->config['frontend_css'])) {
             if (preg_match('/\.css/i', $css)) {
-                $this->modx->regClientCSS(str_replace('[[+assetsUrl]]', $this->config['assetsUrl'], $css));
+                $this->modx->regClientCSS(str_replace('[[+assetsUrl]]', $this->config['assetsUrl'], $css.'?v='.$this->config['cookieconsent_version']));
             }
         }
         if ($js = trim($this->config['frontend_js'])) {
             if (preg_match('/\.js/i', $js)) {
-                $this->modx->regClientScript(str_replace('[[+assetsUrl]]', $this->config['assetsUrl'], $js));
+                $this->modx->regClientScript(str_replace('[[+assetsUrl]]', $this->config['assetsUrl'], $js.'?v='.$this->config['cookieconsent_version']));
             }
         }
 
-        $this->modx->log(1,'JS  --- '.print_r($js, 1)); 
-        $this->modx->log(1,'CSS  --- '.print_r($css, 1)); 
-
         return true;
+    }
+
+    public function getCodes()
+    {
+        $codes = [];
+
+        if ($this->config['cookieconsent_enable']) {
+            if ($this->config['cookieconsent_analytics_code']) {
+                $codes['analytics'] = $this->prepareCode($this->config['cookieconsent_analytics_code']);
+            }
+            if ($this->config['cookieconsent_marketing_code']) {
+                $codes['marketing'] = $this->prepareCode($this->config['cookieconsent_marketing_code']);
+            }
+            if ($this->config['cookieconsent_functional_code']) {
+                $codes['functional'] = $this->prepareCode($this->config['cookieconsent_functional_code']);
+            }
+            if ($this->config['cookieconsent_ga_id']) {
+                $codes['ga'] = $this->prepareCode($this->config['cookieconsent_ga_id']);
+            }
+        }
+        return $codes;
+    }
+
+
+    public function bottomCode()
+    {
+        $codes = $this->getCodes(); 
+        $link = $this->getPolicyLink();
+        $bottomCode = $this->modx->getChunk($this->config['tplr'], array_merge($codes, ['policy_url' => $link])); 
+        return $bottomCode;
+    }
+
+
+    public function prepareCode($code) 
+    {
+        $code = preg_replace('/\s*([{}])\s*/', ' $1 ', $code);
+        // Убираем возможные повторяющиеся пробелы
+        $code = preg_replace('/\s+/', ' ', $code);
+        return trim($code);
+    }
+
+    public function getPolicyLink()
+    {
+        $link = '';
+        if ($this->config['cookieconsent_links']) {
+            $linkArray = json_decode($this->config['cookieconsent_links'], true);
+            $language = $this->modx->getOption('cultureKey', null, 'ro');
+
+            if (isset($linkArray[0][$language])) {
+                $link = $linkArray[0][$language];
+            }
+            
+        }
+        return $link;
+    }
+
+    public function headerCode()
+    {
+        $codes = "<script>
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){ dataLayer.push(arguments); }
+            gtag('consent', 'default', { 
+            'ad_storage': 'denied',
+            'ad_user_data': 'denied',
+            'ad_personalization': 'denied',
+            'analytics_storage': 'denied',
+            'functionality_storage': 'denied',
+            'security_storage': 'granted',
+            'wait_for_update': 500
+             });
+            </script>";
+
+        $codes .= "<script type='text/plain' data-cc='analytics' data-src='https://www.googletagmanager.com/gtag/js?id=".$this->config['cookieconsent_ga_id']."'></script>";
+
+        $codes .= "<script>cookieconsent = { 'version': '".$this->config['cookieconsent_version']."' }</script>";
+ 
+        return $codes;
+    }
+
+
+    public function accept($data)
+    {
+        if (!is_array($data)) {
+            return false;
+        }
+
+        $otherProps = array(
+            'processors_path' => $this->modx->getOption('core_path') . 'components/cookieconsent/processors/'
+        );
+     
+        $response = $this->modx->runProcessor('mgr/item/create', $data, $otherProps);
+        return $response->response;
     }
 
 }

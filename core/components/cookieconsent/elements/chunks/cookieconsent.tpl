@@ -54,3 +54,17 @@
         </div>
     </div>
 </div>
+
+
+<script type="text/plain" data-cc="analytics">
+  gtag('js', new Date());
+  gtag('config', '[[+ga]]');
+</script>
+
+<script type="text/plain" data-cc="marketing">
+  [[+marketing]]
+</script>
+
+<script type="text/plain" data-cc="functional">
+  [[+functional]]
+</script>

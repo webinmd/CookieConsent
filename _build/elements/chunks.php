@@ -1,7 +1,7 @@
 <?php 
 
 return [
-    'cookieconsent' => [
+    'cookieconsent.tpl' => [
         'file' => 'cookieconsent',
         'description' => '',
     ],

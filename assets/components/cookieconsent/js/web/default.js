@@ -1,24 +1,3 @@
-/* ============================================================
-Five Stars — Cookie Consent v1.0 (Закон РМ №195/2024)
-Без зависимостей. Подключение перед </body>:
-<script src="cookie-banner.js"></script>
-
-Что делает:
-1. Показывает баннер, пока нет валидного согласия (кука fs_consent).
-2. Блокирует скрипты <script type="text/plain" data-cc="категория">
-и активирует их только после согласия на категорию.
-3. Шлёт сигналы Google Consent Mode v2 (default ставится в <head>, см. index.html).
-4. Пишет согласие в куку на 365 дней + опционально логирует на сервер.
-5. Отзыв: любой элемент с атрибутом data-cc-open открывает настройки;
-при отзыве категории её first-party куки удаляются.
-
-Интеграция в MODX:
-- язык берётся из <html lang="ru|ro"> — контексты Babel подхватятся сами;
-- при изменении текстов баннера поднять CFG.version — согласие
-будет запрошено заново (требование доказуемости, ст. 7);
-- после создания эндпоинта логирования указать CFG.logEndpoint.
-============================================================ */
-
 (function () {
     'use strict';
     
@@ -26,68 +5,13 @@ Five Stars — Cookie Consent v1.0 (Закон РМ №195/2024)
     
     var CFG = {
         cookieName: 'fs_consent',
-        version: '1.0',                 // менять при изменении текстов баннера
-        ttlDays: 365,                   // срок действия выбора
-        logEndpoint: null,              // напр. '/api/consent' — включить после создания сниппета в MODX
-        policyUrl: {
-            ru: '/politika-cookie',       // TODO: заменить на реальные URL страниц политики
-            ro: '/ro/politica-cookie'
-        },
+        version: cookieconsent.version || '1.0',             
+        ttlDays: 365,  
+        logEndpoint: '/assets/components/cookieconsent/action.php',
         lang: (document.documentElement.getAttribute('lang') || 'ru').slice(0, 2).toLowerCase()
     };
     if (CFG.lang !== 'ro') { CFG.lang = 'ru'; }
-    
-    /* ---------------- Тексты RU / RO ---------------- */
-    
-    var I18N = {
-        ru: {
-            bannerAria: 'Согласие на использование cookie',
-            title: 'Мы используем файлы cookie',
-            desc1: 'Строго необходимые — для работы сайта, аналитические и маркетинговые — только с вашего согласия. Подробнее — в ',
-            policy: 'Политике cookie',
-            desc2: '. Оператор: Five Stars Agency SRL.',
-            acceptAll: 'Принять все',
-            rejectAll: 'Отклонить все',
-            settings: 'Настроить',
-            modalTitle: 'Настройки cookie',
-            modalIntro: 'Выбор можно изменить в любой момент через «Настройки cookie» в подвале сайта.',
-            necessary: 'Строго необходимые',
-            necessaryDesc: 'Сессия, язык, безопасность. Работают без согласия.',
-            alwaysOn: 'Всегда активны',
-            analytics: 'Аналитика',
-            analyticsDesc: 'Google Analytics 4 — статистика посещений и поведение на сайте',
-            marketing: 'Маркетинг',
-            marketingDesc: 'Google Ads, Meta, TikTok — ремаркетинг и измерение рекламы',
-            functional: 'Функциональные',
-            functionalDesc: 'Онлайн-чат Битрикс24, встроенные видео YouTube',
-            save: 'Сохранить выбор',
-            close: 'Закрыть'
-        },
-        ro: {
-            bannerAria: 'Consimțământ privind cookie-urile',
-            title: 'Folosim fișiere cookie',
-            desc1: 'Cele strict necesare — pentru funcționarea site-ului, cele de analiză și marketing — doar cu acordul dvs. Detalii — în ',
-            policy: 'Politica de cookie-uri',
-            desc2: '. Operator: Five Stars Agency SRL.',
-            acceptAll: 'Accept tot',
-            rejectAll: 'Refuz tot',
-            settings: 'Setări',
-            modalTitle: 'Setări cookie',
-            modalIntro: 'Puteți modifica alegerea oricând prin «Setări cookie» din subsolul site-ului.',
-            necessary: 'Strict necesare',
-            necessaryDesc: 'Sesiune, limbă, securitate. Funcționează fără consimțământ.',
-            alwaysOn: 'Întotdeauna active',
-            analytics: 'Analiză',
-            analyticsDesc: 'Google Analytics 4 — statistici de vizitare și comportament pe site',
-            marketing: 'Marketing',
-            marketingDesc: 'Google Ads, Meta, TikTok — remarketing și măsurarea reclamei',
-            functional: 'Funcționale',
-            functionalDesc: 'Chat online Bitrix24, videoclipuri YouTube încorporate',
-            save: 'Salvează alegerea',
-            close: 'Închide'
-        }
-    };
-    var T = I18N[CFG.lang];
+
     
     /* ---------------- Утилиты: куки ---------------- */
     
@@ -241,59 +165,10 @@ Five Stars — Cookie Consent v1.0 (Закон РМ №195/2024)
     /* ---------------- UI ---------------- */
     
     var elBanner, elOverlay, elModal;
-    
-    function buildUI() {
-        var root = document.createElement('div');
-        root.id = 'cc-root';
-        root.innerHTML =
-        '<div class="cc-banner" id="cc-banner" role="region" aria-label="' + T.bannerAria + '" hidden>' +
-        '<div class="cc-banner__text">' +
-        '<p class="cc-banner__title">' + T.title + '</p>' +
-        '<p class="cc-banner__desc">' + T.desc1 +
-        '<a class="cc-link" href="' + CFG.policyUrl[CFG.lang] + '">' + T.policy + '</a>' +
-        T.desc2 + '</p>' +
-        '</div>' +
-        '<div class="cc-banner__actions">' +
-        '<button type="button" class="cc-btn cc-btn--dark" id="cc-accept">' + T.acceptAll + '</button>' +
-        '<button type="button" class="cc-btn cc-btn--ghost" id="cc-reject">' + T.rejectAll + '</button>' +
-        '<button type="button" class="cc-btn cc-btn--ghost cc-btn--settings" id="cc-settings">' + T.settings + '</button>' +
-        '</div>' +
-        '</div>' +
-        '<div class="cc-overlay" id="cc-overlay" hidden>' +
-        '<div class="cc-modal" role="dialog" aria-modal="true" aria-labelledby="cc-modal-title" tabindex="-1">' +
-        '<div class="cc-modal__head">' +
-        '<h2 class="cc-modal__title" id="cc-modal-title">' + T.modalTitle + '</h2>' +
-        '<button type="button" class="cc-close" id="cc-close" aria-label="' + T.close + '">&times;</button>' +
-        '</div>' +
-        '<p class="cc-modal__intro">' + T.modalIntro + '</p>' +
-        catRow(T.necessary, T.necessaryDesc, null) +
-        catRow(T.analytics, T.analyticsDesc, 'analytics') +
-        catRow(T.marketing, T.marketingDesc, 'marketing') +
-        catRow(T.functional, T.functionalDesc, 'functional') +
-        '<div class="cc-modal__actions">' +
-        '<button type="button" class="cc-btn cc-btn--dark cc-btn--save" id="cc-save">' + T.save + '</button>' +
-        '<button type="button" class="cc-btn cc-btn--ghost" id="cc-accept2">' + T.acceptAll + '</button>' +
-        '<button type="button" class="cc-btn cc-btn--ghost" id="cc-reject2">' + T.rejectAll + '</button>' +
-        '</div>' +
-        '</div>' +
-        '</div>';
-        document.body.appendChild(root);
         
-        elBanner = document.getElementById('cc-banner');
-        elOverlay = document.getElementById('cc-overlay');
-        elModal = elOverlay.querySelector('.cc-modal');
-    }
-    
-    function catRow(name, desc, cat) {
-        var control = cat
-        ? '<button type="button" class="cc-toggle" role="switch" aria-checked="false" data-cat="' + cat + '" aria-label="' + name + '"></button>'
-        : '<span class="cc-always">' + T.alwaysOn + '</span>';
-        return '<div class="cc-cat">' +
-        '<div class="cc-cat__info">' +
-        '<p class="cc-cat__name">' + name + '</p>' +
-        '<p class="cc-cat__desc">' + desc + '</p>' +
-        '</div>' + control + '</div>';
-    }
+    elBanner = document.getElementById('cc-banner');
+    elOverlay = document.getElementById('cc-overlay');
+    elModal = elOverlay.querySelector('.cc-modal');
     
     function showBanner() { elBanner.hidden = false; }
     function hideBanner() { elBanner.hidden = true; }
@@ -371,8 +246,7 @@ Five Stars — Cookie Consent v1.0 (Закон РМ №195/2024)
         });
     }
     
-    function init() {
-        buildUI();
+    function init() { 
         bind();
         var s = readState();
         if (s) {
