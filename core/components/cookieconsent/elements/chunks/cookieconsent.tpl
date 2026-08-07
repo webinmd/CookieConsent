@@ -1,5 +1,5 @@
 <div id="cc-root">
-    <div class="cc-banner" id="cc-banner" role="region" aria-label="Согласие на использование cookie">
+    <div class="cc-banner" id="cc-banner" role="region" aria-label="[[%cookieconsent_chunk_title]]" hidden>
         <div class="cc-banner__text">
             <p class="cc-banner__title">[[%cookieconsent_chunk_title]]</p>
             <p class="cc-banner__desc">[[%cookieconsent_chunk_description? &policy_url=`[[~[[+policy_url]]]]`]]</p>
