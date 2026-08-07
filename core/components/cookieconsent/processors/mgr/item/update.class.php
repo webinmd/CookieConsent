@@ -30,15 +30,15 @@ class CookieConsentItemUpdateProcessor extends modObjectUpdateProcessor
     public function beforeSet()
     {
         $id = (int)$this->getProperty('id');
-        $name = trim($this->getProperty('name'));
+        $consent_id = trim($this->getProperty('consent_id'));
         if (empty($id)) {
             return $this->modx->lexicon('cookieconsent_item_err_ns');
         }
 
-        if (empty($name)) {
-            $this->modx->error->addField('name', $this->modx->lexicon('cookieconsent_item_err_name'));
-        } elseif ($this->modx->getCount($this->classKey, ['name' => $name, 'id:!=' => $id])) {
-            $this->modx->error->addField('name', $this->modx->lexicon('cookieconsent_item_err_ae'));
+        if (empty($consent_id)) {
+            $this->modx->error->addField('consent_id', $this->modx->lexicon('cookieconsent_item_err_consent_id'));
+        } elseif ($this->modx->getCount($this->classKey, ['consent_id' => $consent_id, 'id:!=' => $id])) {
+            $this->modx->error->addField('consent_id', $this->modx->lexicon('cookieconsent_item_err_ae'));
         }
 
         return parent::beforeSet();

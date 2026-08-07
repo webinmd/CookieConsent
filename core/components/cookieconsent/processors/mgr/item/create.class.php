@@ -16,8 +16,7 @@ class CookieConsentItemCreateProcessor extends modObjectCreateProcessor
 
         return parent::beforeSave();
     }
-
-
+    
 }
 
 return 'CookieConsentItemCreateProcessor';

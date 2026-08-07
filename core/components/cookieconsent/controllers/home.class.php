@@ -52,6 +52,8 @@ class CookieConsentHomeManagerController extends modExtraManagerController
      */
     public function loadCustomCssJs()
     {
+        $this->addCss($this->CookieConsent->config['cssUrl'] . 'mgr/default.css');
+
         $this->addJavascript($this->CookieConsent->config['jsUrl'] . 'mgr/cookieconsent.js');
         $this->addJavascript($this->CookieConsent->config['jsUrl'] . 'mgr/misc/utils.js');
         $this->addJavascript($this->CookieConsent->config['jsUrl'] . 'mgr/misc/combo.js');

@@ -1,0 +1,20 @@
+/* Grid actions and menu */
+ul.cookieconsent-row-actions {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+ul.cookieconsent-row-actions li {
+    float: left;
+}
+
+ul.cookieconsent-row-actions .btn {
+    min-width: 26px;
+    margin-right: 2px;
+    padding: 2px;
+}
+
+ul.cookieconsent-row-actions .btn.actions-menu {
+    width: 40px;
+}

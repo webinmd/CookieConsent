@@ -85,7 +85,7 @@ CookieConsent.utils.renderActions = function (value, props, row) {
         title = a['title'] ? a['title'] : '';
 
         item = String.format(
-            '<li class="{0}"><button class="memoji-btn memoji-btn-default {1}" action="{2}" title="{3}"></button></li>',
+            '<li class="{0}"><button class="cookieconsent-btn cookieconsent-btn-default {1}" action="{2}" title="{3}"></button></li>',
             cls, icon, action, title
         );
 
@@ -93,18 +93,7 @@ CookieConsent.utils.renderActions = function (value, props, row) {
     }
 
     return String.format(
-        '<ul class="memoji-row-actions">{0}</ul>',
+        '<ul class="cookieconsent-row-actions">{0}</ul>',
         res.join('')
     );
-};
-
-CookieConsent.utils.renderIcon = function (value) {
-    if (value) { 
-        if (!/\/\//.test(value)) {
-            if (!/^\//.test(value)) {
-                value = '/' + value;
-            }
-        } 
-        return String.format('<img src="{0}" style="max-width: 24px;" />', value);
-    } 
 };

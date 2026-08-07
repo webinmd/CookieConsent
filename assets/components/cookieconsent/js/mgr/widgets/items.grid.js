@@ -123,7 +123,7 @@ Ext.extend(CookieConsent.grid.Items, MODx.grid.Grid, {
     },
  
     getFields: function () {
-        return ['id', 'consent_id', 'created_at', 'client_ts', 'banner_version', 'analytics', 'marketing', 'functional', 'lang', 'page'];
+        return ['id', 'consent_id', 'created_at', 'client_ts', 'banner_version', 'analytics', 'marketing', 'functional', 'lang', 'page', 'actions'];
     },
 
     getColumns: function () {
@@ -131,7 +131,7 @@ Ext.extend(CookieConsent.grid.Items, MODx.grid.Grid, {
             header: _('cookieconsent_item_id'),
             dataIndex: 'id',
             sortable: true,
-            width: 50
+            width: 40
         }, {
             header: _('cookieconsent_consent_id'),
             dataIndex: 'consent_id',

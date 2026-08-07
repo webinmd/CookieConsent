@@ -37,15 +37,16 @@ class CookieConsentItemGetListProcessor extends modObjectGetListProcessor
         $array['actions'] = [];
 
         // Edit
+        /*
         $array['actions'][] = [
             'cls' => '',
             'icon' => 'icon icon-edit',
             'title' => $this->modx->lexicon('cookieconsent_item_update'),
-            //'multiple' => $this->modx->lexicon('cookieconsent_items_update'),
             'action' => 'updateItem',
             'button' => true,
             'menu' => true,
         ];
+        */
 
         // Remove
         $array['actions'][] = [
