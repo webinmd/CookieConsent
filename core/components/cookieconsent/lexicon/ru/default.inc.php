@@ -29,15 +29,15 @@ $_lang['cookieconsent_ga_id'] = 'ID Google Analytics (G-XXXXXXX)';
 $_lang['cookieconsent_version'] = 'Версия';
 $_lang['cookieconsent_links'] = 'Ссылки';
 
-$_lang['cookieconsent_item_create'] = 'Создать согласие';
-$_lang['cookieconsent_item_update'] = 'Изменить согласие';
-$_lang['cookieconsent_item_remove'] = 'Удалить согласие';
-$_lang['cookieconsent_items_remove'] = 'Удалить согласие';
-$_lang['cookieconsent_item_remove_confirm'] = 'Вы уверены, что хотите удалить это согласие?';
-$_lang['cookieconsent_items_remove_confirm'] = 'Вы уверены, что хотите удалить эти согласия?';
+$_lang['cookieconsent_item_create'] = 'Создать';
+$_lang['cookieconsent_item_update'] = 'Изменить';
+$_lang['cookieconsent_item_remove'] = 'Удалить';
+$_lang['cookieconsent_items_remove'] = 'Удалить ';
+$_lang['cookieconsent_item_remove_confirm'] = 'Вы уверены, что хотите удалить эту запись?';
+$_lang['cookieconsent_items_remove_confirm'] = 'Вы уверены, что хотите удалить эти записи?';
 $_lang['cookieconsent_item_active'] = 'Включено';
 
-$_lang['cookieconsent_item_err_name'] = 'Вы должны указать имя cookie.';
+$_lang['cookieconsent_item_err_name'] = 'Вы должны указать uuid cookie.';
 $_lang['cookieconsent_item_err_ae'] = 'Cookie с таким именем уже существует.';
 $_lang['cookieconsent_item_err_nf'] = 'Cookie не найден.';
 $_lang['cookieconsent_item_err_ns'] = 'Cookie не указан.';

@@ -18,3 +18,86 @@ ul.cookieconsent-row-actions .btn {
 ul.cookieconsent-row-actions .btn.actions-menu {
     width: 40px;
 }
+
+ul.cookieconsent-row-actions .btn.actions-menu::after {
+    content: " \f107";
+}
+
+a.x-menu-item .x-menu-item-text * {
+    cursor: pointer;
+}
+
+a.x-menu-item .x-menu-item-text .icon {
+    top: auto;
+    line-height: 16px;
+}
+
+.x-menu-list .icon {
+    min-width: 1em;
+    text-align: center;
+}
+
+.ext-strict .x-menu-item-icon {
+    top: 5px;
+}
+
+.x-menu-list-item:hover .icon {
+    color: inherit !important;
+}
+
+.x-tab-strip li {
+    list-style: none;
+}
+
+.x-grid3-col-actions {
+    padding: 5px 0 0 5px !important;
+}
+
+.x-grid3-col-actions .action-red,
+.x-menu .action-red {
+    color: darkred !important;
+}
+
+.x-grid3-col-actions .action-green,
+.x-menu .action-green {
+    color: darkgreen !important;
+}
+
+.x-grid3-col-actions .action-blue,
+.x-menu .action-blue {
+    color: cadetblue !important;
+}
+
+.x-grid3-col-actions .action-yellow,
+.x-menu .action-yellow {
+    color: goldenrod !important;
+}
+
+.x-grid3-col-actions .action-gray,
+.x-menu .action-gray {
+    color: dimgray !important;
+}
+
+.x-grid3 .green {
+    color: darkgreen;
+}
+
+.x-grid3 .red {
+    color: darkred;
+}
+
+
+/* Btn */
+.x-btn.x-btn-small button.x-btn-small {
+    padding: 0 !important;
+    font-size: 12px;
+}
+
+.cookieconsent-btn-action {
+    padding: 3px 20px 3px 6px !important;
+}
+
+.cookieconsent-btn-action i.icon {
+    width: 15px;
+    padding-right: 3px;
+}
