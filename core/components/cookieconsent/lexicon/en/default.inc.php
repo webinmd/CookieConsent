@@ -28,6 +28,12 @@ $_lang['cookieconsent_functional_code'] = 'Functional Code';
 $_lang['cookieconsent_ga_id'] = 'Google Analytics ID';
 $_lang['cookieconsent_version'] = 'Version';
 $_lang['cookieconsent_links'] = 'Links';
+$_lang['cookieconsent_links_desc'] = 'Links to the privacy policy and cookie policy for different languages';
+$_lang['cookieconsent_links_key'] = 'Language';
+$_lang['cookieconsent_links_value'] = 'Resource ID for the cookie policy';
+$_lang['cookieconsent_links_add'] = 'Add';
+$_lang['cookieconsent_links_remove'] = 'Remove';
+$_lang['cookieconsent_links_select_row'] = 'Select a row to remove';
 
 $_lang['cookieconsent_item_create'] = 'Create Consent';
 $_lang['cookieconsent_item_update'] = 'Update Consent';

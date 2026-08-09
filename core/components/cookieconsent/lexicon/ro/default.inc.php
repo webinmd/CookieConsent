@@ -28,6 +28,12 @@ $_lang['cookieconsent_functional_code'] = 'Codul funcțional';
 $_lang['cookieconsent_ga_id'] = 'ID Google Analytics';
 $_lang['cookieconsent_version'] = 'Versiunea';
 $_lang['cookieconsent_links'] = 'Linkuri';
+$_lang['cookieconsent_links_desc'] = 'Linkuri către politica de confidențialitate și cookie pentru diferite limbi';
+$_lang['cookieconsent_links_key'] = 'Limba';
+$_lang['cookieconsent_links_value'] = 'Id resursa pentru politica cookie';
+$_lang['cookieconsent_links_add'] = 'Adaugă';
+$_lang['cookieconsent_links_remove'] = 'Șterge';
+$_lang['cookieconsent_links_select_row'] = 'Selectați rândul pentru ștergere';
 
 $_lang['cookieconsent_item_create'] = 'Creează consimțământ';
 $_lang['cookieconsent_item_update'] = 'Actualizează consimțământul';

@@ -69,14 +69,14 @@ CookieConsent.panel.Settings = function (config) {
                 }, {
                     html:  "<small>"+_('setting_cookieconsent_functional_code_desc')+"</small> <br>"
                 }, {
-                    xtype: 'textfield', 
+                    xtype: 'cookieconsent-kv-field', 
                     anchor: '100%',
                     fieldLabel: _('cookieconsent_links'),
                     name: 'cookieconsent_links',
                     id: 'cookieconsent_links',
                     value: CookieConsent.config['cookieconsent_links']
                 }, {
-                    html:  "<small>"+_('setting_cookieconsent_links_desc')+"</small> <br>"
+                    html:  "<small>"+_('cookieconsent_links_desc')+"</small> <br>"
                 }, {
                     html: '<hr>', 
                     style: { margin: '20px 0 -20px 0' }

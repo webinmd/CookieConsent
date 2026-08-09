@@ -59,6 +59,7 @@ class CookieConsentHomeManagerController extends modExtraManagerController
         $this->addJavascript($this->CookieConsent->config['jsUrl'] . 'mgr/misc/combo.js');
         $this->addJavascript($this->CookieConsent->config['jsUrl'] . 'mgr/widgets/items.grid.js');
         $this->addJavascript($this->CookieConsent->config['jsUrl'] . 'mgr/widgets/items.windows.js');
+        $this->addJavascript($this->CookieConsent->config['jsUrl'] . 'mgr/misc/keyvalue-field.js');
         $this->addJavascript($this->CookieConsent->config['jsUrl'] . 'mgr/widgets/settings/settings.panel.js');
         $this->addJavascript($this->CookieConsent->config['jsUrl'] . 'mgr/widgets/home.panel.js');
         $this->addJavascript($this->CookieConsent->config['jsUrl'] . 'mgr/sections/home.js'); 
