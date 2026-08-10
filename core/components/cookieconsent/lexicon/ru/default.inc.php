@@ -20,6 +20,7 @@ $_lang['cookieconsent_page'] = 'Страница';
 $_lang['cookieconsent_settings'] = 'Настройки';
 $_lang['cookieconsent_intro_settings_msg'] = 'Быстрое управление системными настройками компонента. Дублирует родные системные настройки MODX, но позволяет их редактировать в одном месте.';
 $_lang['cookieconsent_save'] = 'Сохранить';
+$_lang['cookieconsent_saved'] = 'Изменения сохранены';
 
 $_lang['cookieconsent_enable'] = 'Включить компонент';
 $_lang['cookieconsent_analytics_code'] = 'Код аналитики';

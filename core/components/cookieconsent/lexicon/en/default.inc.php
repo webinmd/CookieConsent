@@ -20,6 +20,7 @@ $_lang['cookieconsent_page'] = 'Page';
 $_lang['cookieconsent_settings'] = 'Settings';
 $_lang['cookieconsent_intro_settings_msg'] = 'Fast management of component settings. Duplicates native MODX settings but allows editing in one place.';
 $_lang['cookieconsent_save'] = 'Save';
+$_lang['cookieconsent_saved'] = 'Changes saved';
 
 $_lang['cookieconsent_enable'] = 'Enable Component';
 $_lang['cookieconsent_analytics_code'] = 'Analytics Code';

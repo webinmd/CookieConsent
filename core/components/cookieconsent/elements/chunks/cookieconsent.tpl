@@ -61,10 +61,5 @@
   gtag('config', '[[+ga]]');
 </script>
 
-<script type="text/plain" data-cc="marketing">
-  [[+marketing]]
-</script>
-
-<script type="text/plain" data-cc="functional">
-  [[+functional]]
-</script>
+[[+marketing:notempty=`<script type="text/plain" data-cc="marketing">[[+marketing]]</script>`]]
+[[+functional:notempty=`<script type="text/plain" data-cc="functional">[[+functional]]</script>`]]

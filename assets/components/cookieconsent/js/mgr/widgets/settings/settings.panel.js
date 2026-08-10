@@ -142,7 +142,7 @@ Ext.extend(CookieConsent.panel.Settings, MODx.Panel,{
                 listeners: {
                 success: {
                     fn: function (r) { 
-                        MODx.msg.alert('Info', 'Saved');                         
+                        MODx.msg.alert('Info', _('cookieconsent_saved'));                         
                     }, scope: this
                 }
                 } 

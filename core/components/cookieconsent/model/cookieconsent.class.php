@@ -30,9 +30,9 @@ class CookieConsent
             'frontend_css' => '[[+assetsUrl]]css/web/default.css',
             'frontend_js' => '[[+assetsUrl]]js/web/default.js',
             'cookieconsent_enable' => $this->modx->getOption('cookieconsent_enable', null, false),
-            'cookieconsent_analytics_code' => $this->modx->getOption('cookieconsent_analytics_code', null, ''),
-            'cookieconsent_marketing_code' => $this->modx->getOption('cookieconsent_marketing_code', null, ''),
-            'cookieconsent_functional_code' => $this->modx->getOption('cookieconsent_functional_code', null, ''),
+            'cookieconsent_analytics_code' => $this->modx->getOption('cookieconsent_analytics_code', null, '', true),
+            'cookieconsent_marketing_code' => $this->modx->getOption('cookieconsent_marketing_code', null, '', true),
+            'cookieconsent_functional_code' => $this->modx->getOption('cookieconsent_functional_code', null, '', true),
             'cookieconsent_ga_id' => $this->modx->getOption('cookieconsent_ga_id', null, ''),
             'cookieconsent_version' => $this->modx->getOption('cookieconsent_version', null, ''),
             'cookieconsent_links' => $this->modx->getOption('cookieconsent_links', null, ''),
@@ -81,18 +81,18 @@ class CookieConsent
         $codes = [];
 
         if ($this->config['cookieconsent_enable']) {
-            if ($this->config['cookieconsent_analytics_code']) {
-                $codes['analytics'] = $this->prepareCode($this->config['cookieconsent_analytics_code']);
-            }
-            if ($this->config['cookieconsent_marketing_code']) {
-                $codes['marketing'] = $this->prepareCode($this->config['cookieconsent_marketing_code']);
-            }
-            if ($this->config['cookieconsent_functional_code']) {
-                $codes['functional'] = $this->prepareCode($this->config['cookieconsent_functional_code']);
-            }
-            if ($this->config['cookieconsent_ga_id']) {
-                $codes['ga'] = $this->prepareCode($this->config['cookieconsent_ga_id']);
-            }
+   
+                $codes['analytics'] = $this->prepareCode($this->config['cookieconsent_analytics_code']) ?: "";
+          
+    
+                $codes['marketing'] = $this->prepareCode($this->config['cookieconsent_marketing_code']) ?: "";
+          
+     
+                $codes['functional'] = $this->prepareCode($this->config['cookieconsent_functional_code']) ?: "";
+            
+      
+                $codes['ga'] = $this->prepareCode($this->config['cookieconsent_ga_id']) ?: "";
+             
         }
         return $codes;
     }
@@ -107,7 +107,7 @@ class CookieConsent
     }
 
 
-    public function prepareCode($code) 
+    public function prepareCode($code = '') 
     {
         $code = preg_replace('/\s*([{}])\s*/', ' $1 ', $code);
         // Убираем возможные повторяющиеся пробелы
