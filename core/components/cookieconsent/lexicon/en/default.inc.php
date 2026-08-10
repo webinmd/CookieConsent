@@ -57,7 +57,7 @@ $_lang['cookieconsent_grid_search'] = 'Search';
 $_lang['cookieconsent_grid_actions'] = 'Actions'; 
 
 $_lang['cookieconsent_chunk_title'] = 'We use cookies';
-$_lang['cookieconsent_chunk_description'] = 'Strictly necessary — for the website to function, analytics and marketing — only with your consent. More information — in the <a class="cc-link" href="[[+policy_url]]">Cookie Policy</a>. Operator: Five Stars Agency SRL.';
+$_lang['cookieconsent_chunk_description'] = 'Strictly necessary — for the website to function, analytics and marketing — only with your consent. More information — in the <a class="cc-link" href="[[+policy_url]]">Cookie Policy</a>.';
 $_lang['cookieconsent_chunk_btn_accept_all'] = 'Accept All';
 $_lang['cookieconsent_chunk_btn_reject_all'] = 'Reject All';
 $_lang['cookieconsent_chunk_btn_settings'] = 'Settings';

@@ -57,7 +57,7 @@ $_lang['cookieconsent_grid_search'] = 'Поиск';
 $_lang['cookieconsent_grid_actions'] = 'Actiuni'; 
 
 $_lang['cookieconsent_chunk_title'] = 'Utilizăm fișiere cookie';
-$_lang['cookieconsent_chunk_description'] = 'Necesare — pentru funcționarea site-ului, analitice și marketing — doar cu acordul dumneavoastră. Mai multe informații — în <a class="cc-link" href="[[+policy_url]]">Politica de cookie</a>. Operator: Five Stars Agency SRL.';
+$_lang['cookieconsent_chunk_description'] = 'Necesare — pentru funcționarea site-ului, analitice și marketing — doar cu acordul dumneavoastră. Mai multe informații — în <a class="cc-link" href="[[+policy_url]]">Politica de cookie</a>.';
 $_lang['cookieconsent_chunk_btn_accept_all'] = 'Acceptă toate';
 $_lang['cookieconsent_chunk_btn_reject_all'] = 'Refuză toate';
 $_lang['cookieconsent_chunk_btn_settings'] = 'Setări';

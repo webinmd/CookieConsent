@@ -57,7 +57,7 @@ $_lang['cookieconsent_grid_search'] = 'Поиск';
 $_lang['cookieconsent_grid_actions'] = 'Действия'; 
 
 $_lang['cookieconsent_chunk_title'] = 'Мы используем файлы cookie';
-$_lang['cookieconsent_chunk_description'] = 'Строго необходимые — для работы сайта, аналитические и маркетинговые — только с вашего согласия. Подробнее — в <a class="cc-link" href="[[+policy_url]]">Политике cookie</a>. Оператор: Five Stars Agency SRL.';
+$_lang['cookieconsent_chunk_description'] = 'Строго необходимые — для работы сайта, аналитические и маркетинговые — только с вашего согласия. Подробнее — в <a class="cc-link" href="[[+policy_url]]">Политике cookie</a>.';
 $_lang['cookieconsent_chunk_btn_accept_all'] = 'Принять все';
 $_lang['cookieconsent_chunk_btn_reject_all'] = 'Отклонить все';
 $_lang['cookieconsent_chunk_btn_settings'] = 'Настроить';
