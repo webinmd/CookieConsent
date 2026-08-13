@@ -2,7 +2,7 @@
     <div class="cc-banner" id="cc-banner" role="region" aria-label="[[%cookieconsent_chunk_title]]" hidden>
         <div class="cc-banner__text">
             <p class="cc-banner__title">[[%cookieconsent_chunk_title]]</p>
-            <p class="cc-banner__desc">[[%cookieconsent_chunk_description? &policy_url=`[[~[[+policy_url]]]]`]]</p>
+            <p class="cc-banner__desc">[[%cookieconsent_chunk_description? &policy_url=`[[~[[+policy_url]]? &scheme=`full`]]`]]</p>
         </div>
         <div class="cc-banner__actions">
             <button type="button" class="cc-btn cc-btn--dark" id="cc-accept">[[%cookieconsent_chunk_btn_accept_all]]</button>
@@ -55,7 +55,6 @@
     </div>
 </div>
 
-
 <script type="text/plain" data-cc="analytics">
   gtag('js', new Date());
   gtag('config', '[[+ga]]');
@@ -63,3 +62,6 @@
 
 [[+marketing:notempty=`<script type="text/plain" data-cc="marketing">[[+marketing]]</script>`]]
 [[+functional:notempty=`<script type="text/plain" data-cc="functional">[[+functional]]</script>`]]
+
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=[[+ga]]"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
