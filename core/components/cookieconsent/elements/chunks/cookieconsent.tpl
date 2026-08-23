@@ -55,13 +55,16 @@
     </div>
 </div>
 
+[[+ga:notempty=`
 <script type="text/plain" data-cc="analytics">
   gtag('js', new Date());
   gtag('config', '[[+ga]]');
 </script>
+`]]
 
 [[+marketing:notempty=`<script type="text/plain" data-cc="marketing">[[+marketing]]</script>`]]
 [[+functional:notempty=`<script type="text/plain" data-cc="functional">[[+functional]]</script>`]]
-
+[[+ga:notempty=`
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=[[+ga]]"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+`]]
