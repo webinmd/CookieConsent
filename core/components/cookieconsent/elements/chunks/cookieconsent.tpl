@@ -55,12 +55,13 @@
     </div>
 </div>
 
-[[+ga:notempty=`
 <script type="text/plain" data-cc="analytics">
+[[+ga:notempty=`
   gtag('js', new Date());
   gtag('config', '[[+ga]]');
-</script>
 `]]
+[[+analytics]]
+</script>
 
 [[+marketing:notempty=`<script type="text/plain" data-cc="marketing">[[+marketing]]</script>`]]
 [[+functional:notempty=`<script type="text/plain" data-cc="functional">[[+functional]]</script>`]]

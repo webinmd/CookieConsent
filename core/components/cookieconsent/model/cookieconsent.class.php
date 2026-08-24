@@ -76,44 +76,33 @@ class CookieConsent
         return true;
     }
 
+
     public function getCodes()
     {
         $codes = [];
 
         if ($this->config['cookieconsent_enable']) {
-   
-                $codes['analytics'] = $this->prepareCode($this->config['cookieconsent_analytics_code']) ?: "";
-          
-    
-                $codes['marketing'] = $this->prepareCode($this->config['cookieconsent_marketing_code']) ?: "";
-          
-     
-                $codes['functional'] = $this->prepareCode($this->config['cookieconsent_functional_code']) ?: "";
-            
-      
-                $codes['ga'] = $this->prepareCode($this->config['cookieconsent_ga_id']) ?: "";
-             
+            $codes['analytics'] = $this->prepareCode($this->config['cookieconsent_analytics_code']) ?: "";
+            $codes['marketing'] = $this->prepareCode($this->config['cookieconsent_marketing_code']) ?: "";
+            $codes['functional'] = $this->prepareCode($this->config['cookieconsent_functional_code']) ?: "";
+            $codes['ga'] = $this->prepareCode($this->config['cookieconsent_ga_id']) ?: "";
         }
         return $codes;
     }
 
 
-    public function bottomCode()
-    {
-        $codes = $this->getCodes(); 
-        $link = $this->getPolicyLink();
-        $bottomCode = $this->modx->getChunk($this->config['tplr'], array_merge($codes, ['policy_url' => $link])); 
-        return $bottomCode;
-    }
-
-
     public function prepareCode($code = '') 
     {
+        // Убираем открывающий и закрывающий теги <script>
+        $code = preg_replace('/<script\b[^>]*>/i', '', $code);
+        $code = preg_replace('/<\/script\s*>/i', '', $code);
+
         $code = preg_replace('/\s*([{}])\s*/', ' $1 ', $code);
         // Убираем возможные повторяющиеся пробелы
         $code = preg_replace('/\s+/', ' ', $code);
         return trim($code);
     }
+
 
     public function getPolicyLink()
     {
@@ -129,6 +118,7 @@ class CookieConsent
         }
         return $link;
     }
+
 
     public function headerCode()
     {
@@ -147,10 +137,18 @@ class CookieConsent
             </script>";
 
         $codes .= "<script type='text/plain' data-cc='analytics' data-src='https://www.googletagmanager.com/gtag/js?id=".$this->config['cookieconsent_ga_id']."'></script>";
-
         $codes .= "<script>cookieconsent = { 'version': '".$this->config['cookieconsent_version']."' }</script>";
  
         return $codes;
+    }
+
+
+    public function bottomCode()
+    {
+        $codes = $this->getCodes(); 
+        $link = $this->getPolicyLink();
+        $bottomCode = $this->modx->getChunk($this->config['tplr'], array_merge($codes, ['policy_url' => $link])); 
+        return $bottomCode;
     }
 
 
