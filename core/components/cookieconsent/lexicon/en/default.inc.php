@@ -58,13 +58,16 @@ $_lang['cookieconsent_grid_actions'] = 'Actions';
 
 $_lang['cookieconsent_chunk_title'] = 'We use cookies';
 $_lang['cookieconsent_chunk_description'] = 'Strictly necessary — for the website to function, analytics and marketing — only with your consent. More information — in the <a class="cc-link" href="[[+policy_url]]">Cookie Policy</a>.';
+$_lang['cookieconsent_chunk_description_bf'] = 'This website uses both first- and third-party cookies and tracking technologies, and may, with the user’s consent, use marketing and profiling cookies, including of third parties, in order to: personalise the sending of information and advertising communications reflecting the interests expressed by the user while using and browsing the Internet; analyse and monitor user behaviour; allow the user to communicate and interact via social networks. By clicking on the "CONTINUE WITHOUT ACCEPTING" button, the user does not consent to the use of cookies requiring consent, maintaining the default settings (only technical cookies active). By clicking instead on the "ACCEPT ALL" button, the user consents to the use of all non-technical cookies, including marketing, profiling and social cookies. Consent is optional and can be withdrawn at any time. If the user wishes to manage their preferences, they can click on the "PERSONALISE COOKIE CHOICES" button. To learn more about the cookies we use, see the <a class="cc-link" href="[[+policy_url]]">Cookie Policy</a>';
 $_lang['cookieconsent_chunk_btn_accept_all'] = 'Accept All';
-$_lang['cookieconsent_chunk_btn_reject_all'] = 'Reject All';
+$_lang['cookieconsent_chunk_btn_reject_all'] = 'Continue without accepting';
 $_lang['cookieconsent_chunk_btn_settings'] = 'Settings';
 $_lang['cookieconsent_chunk_btn_save_settings'] = 'Save Settings';
+$_lang['cookieconsent_chunk_btn_refuse_all'] = 'Refuse all';
 
 $_lang['cookieconsent_chunk_modal_title'] = 'Cookie Settings';
 $_lang['cookieconsent_chunk_modal_intro'] = 'You can change your selection at any time through the "Cookie Settings" link in the footer of the site.';
+$_lang['cookieconsent_chunk_modal_intro_bf'] = 'The websit uses different types of cookies, each of which has its own specific function. This section allows you to change the cookie settings for this website. Once you have chosen the settings desired, you must click the "SAVE MY SETTINGS" button. To accept all cookies, click "ACCEPT ALL". To reject all cookies (except technical cookies), click "REFUSE ALL".';
 $_lang['cookieconsent_chunk_modal_active_always'] = 'Always Active';
 $_lang['cookieconsent_chunk_cat0_title'] = 'Strictly Necessary';
 $_lang['cookieconsent_chunk_cat0_description'] = 'Session, language, security. Work without consent.';

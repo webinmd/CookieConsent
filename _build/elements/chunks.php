@@ -5,4 +5,8 @@ return [
         'file' => 'cookieconsent',
         'description' => '',
     ],
+    'cookieconsent-bf.tpl' => [
+        'file' => 'cookieconsent-bf',
+        'description' => '',
+    ],
 ];

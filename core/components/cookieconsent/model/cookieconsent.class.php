@@ -15,19 +15,28 @@ class CookieConsent
         $this->modx = &$modx;
         $corePath = MODX_CORE_PATH . 'components/cookieconsent/';
         $assetsUrl = MODX_ASSETS_URL . 'components/cookieconsent/';
+        $theme = 'default'; // bf
+
+        $tplr = $this->modx->getOption('cookieconsent_tpl', $config, 'cookieconsent.tpl');
+        $css = '[[+assetsUrl]]css/web/default.css';
+        if($theme == 'bf') {
+            $tplr = 'cookieconsent-bf.tpl';
+            $css = '[[+assetsUrl]]css/web/default-bf.css';
+        }
 
         $this->config = array_merge([
             'corePath' => $corePath,
             'modelPath' => $corePath . 'model/',
             'processorsPath' => $corePath . 'processors/',
+            'theme' => $theme, // bf
 
             'connectorUrl' => $assetsUrl . 'connector.php',
             'actionUrl' => $assetsUrl . 'action.php',
             'assetsUrl' => $assetsUrl,
             'cssUrl' => $assetsUrl . 'css/',
             'jsUrl' => $assetsUrl . 'js/',
-            'tplr' => $this->modx->getOption('cookieconsent_tpl', $config, 'cookieconsent.tpl'),
-            'frontend_css' => '[[+assetsUrl]]css/web/default.css',
+            'tplr' => $tplr,
+            'frontend_css' => $css,
             'frontend_js' => '[[+assetsUrl]]js/web/default.js',
             'cookieconsent_enable' => $this->modx->getOption('cookieconsent_enable', null, false),
             'cookieconsent_analytics_code' => $this->modx->getOption('cookieconsent_analytics_code', null, '', true),
