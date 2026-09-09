@@ -76,4 +76,4 @@ $_lang['cookieconsent_chunk_cat1_description'] = 'Google Analytics 4 — statist
 $_lang['cookieconsent_chunk_cat2_title'] = 'Marketing';
 $_lang['cookieconsent_chunk_cat2_description'] = 'Google Ads, Meta, TikTok — Remarketing și măsurarea reclamelor';
 $_lang['cookieconsent_chunk_cat3_title'] = 'Funcționale';
-$_lang['cookieconsent_chunk_cat3_description'] = 'Chat online Bitrix24, videoclipuri YouTube integratee';
+$_lang['cookieconsent_chunk_cat3_description'] = 'Chaturi online, videoclipuri YouTube integratee';

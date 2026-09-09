@@ -77,4 +77,4 @@ $_lang['cookieconsent_chunk_cat1_description'] = 'Google Analytics 4 — ста�
 $_lang['cookieconsent_chunk_cat2_title'] = 'Маркетинг';
 $_lang['cookieconsent_chunk_cat2_description'] = 'Google Ads, Meta, TikTok — ремаркетинг и измерение рекламы';
 $_lang['cookieconsent_chunk_cat3_title'] = 'Функциональные';
-$_lang['cookieconsent_chunk_cat3_description'] = 'Онлайн-чат Битрикс24, встроенные видео YouTube';
+$_lang['cookieconsent_chunk_cat3_description'] = 'Онлайн-чаты, встроенные видео YouTube';

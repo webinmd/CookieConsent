@@ -164,14 +164,15 @@
     
     /* ---------------- UI ---------------- */
     
-    var elBanner, elOverlay, elModal;
+    var elBanner, elOverlay, elModal, body;
         
     elBanner = document.getElementById('cc-banner');
     elOverlay = document.getElementById('cc-overlay');
-    elModal = elOverlay.querySelector('.cc-modal');
+    elModal = elOverlay.querySelector('.cc-modal'); 
     
-    function showBanner() { elBanner.hidden = false; }
-    function hideBanner() { elBanner.hidden = true; }
+    
+    function showBanner() { elBanner.hidden = false; document.body.classList.add('show-consent')}
+    function hideBanner() { elBanner.hidden = true; document.body.classList.remove('show-consent')}
     
     function setToggles(s) {
         Array.prototype.forEach.call(elModal.querySelectorAll('.cc-toggle'), function (t) {
