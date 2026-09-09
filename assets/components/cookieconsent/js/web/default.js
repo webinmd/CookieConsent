@@ -6,7 +6,8 @@
     var CFG = {
         cookieName: 'fs_consent',
         version: cookieconsent.version || '1.0',             
-        ttlDays: 365,  
+        ttlDays: 365,   // если согласился на всё
+        ttlDaysPartial: 5,  // если отклонил всё или согласился частично
         logEndpoint: '/assets/components/cookieconsent/action.php',
         lang: (document.documentElement.getAttribute('lang') || 'ru').slice(0, 2).toLowerCase()
     };
@@ -72,7 +73,13 @@
             marketing: !!marketing,
             functional: !!functional
         };
-        setCookie(CFG.cookieName, JSON.stringify(s), CFG.ttlDays);
+
+        var isFullConsent = s.analytics && s.marketing && s.functional;
+        var ttl = isFullConsent ? CFG.ttlDaysFull : CFG.ttlDaysPartial;
+
+        ttl = CFG.ttlDaysFull; // убрать строку если надо включить разные сроки для хранения кук
+
+        setCookie(CFG.cookieName, JSON.stringify(s), ttl);
         return s;
     }
     
