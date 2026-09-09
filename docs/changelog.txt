@@ -2,7 +2,8 @@ Changelog for CookieConsent
 
 1.1.0 beta
 ==============
-- Initial release.
+- Add overlay background.
+- Scroll lock
 
 1.0.0 beta
 ==============
