@@ -15,13 +15,14 @@ class CookieConsent
         $this->modx = &$modx;
         $corePath = MODX_CORE_PATH . 'components/cookieconsent/';
         $assetsUrl = MODX_ASSETS_URL . 'components/cookieconsent/';
-        $theme = 'default'; // bf
-
+        
+        $theme = trim($this->modx->getOption('cookieconsent_theme', $config, 'default'));
         $tplr = $this->modx->getOption('cookieconsent_tpl', $config, 'cookieconsent.tpl');
         $css = '[[+assetsUrl]]css/web/default.css';
-        if($theme == 'bf') {
-            $tplr = 'cookieconsent-bf.tpl';
-            $css = '[[+assetsUrl]]css/web/default-bf.css';
+
+        if($theme != 'default') {
+            $tplr = 'cookieconsent-' . $theme . '.tpl';
+            $css = '[[+assetsUrl]]css/web/default-' . $theme . '.css';
         }
 
         $this->config = array_merge([

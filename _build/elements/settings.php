@@ -29,4 +29,8 @@ return [
 		'xtype' => 'textfield',
 		'value' => '[{"ro":5, "ru":8}]',
 	],
+	'theme' => [
+		'xtype' => 'textfield',
+		'value' => 'default',
+	],
 ];
